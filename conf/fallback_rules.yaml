@@ -1,0 +1,39 @@
+# =============================================================================
+# NBA Playoff Predictor v2 — Legitimate Fallback Rules
+# =============================================================================
+# This file documents the ONLY situations where NaN values are acceptable
+# rather than a DataQualityError.  Every entry must have a data-availability
+# justification tied to a specific upstream source limitation.
+#
+# Policy: set to NaN (never 0, never mean-filled) so the model can handle
+# missingness explicitly via split conditions (LightGBM/XGBoost native NaN
+# routing) rather than contaminating learned feature distributions.
+# =============================================================================
+
+fallback_rules:
+
+  - feature: momentum_features
+    condition: season < 1996
+    reason: >
+      NBA API team and player game logs begin in the 1996-97 season.
+      No L10/L20 rolling statistics are computable for earlier seasons.
+    action: >
+      Set all momentum features (delta_L10_NRtg, delta_L20_NRtg,
+      delta_L10_Win_pct, delta_L20_Win_pct, delta_L10_NRtg_delta,
+      delta_L20_NRtg_delta, delta_L10_eFG_pct_delta, delta_L10_DRtg_delta,
+      delta_current_win_streak, delta_L10_home_win_pct,
+      delta_L10_away_win_pct) to NaN.
+      Model must handle NaN explicitly — do NOT substitute 0 or mean.
+    affects_seasons: "1984-1995"
+
+  - feature: H2H_features
+    condition: season < 1996
+    reason: >
+      Head-to-head regular-season game logs are sourced from the NBA API
+      which starts in the 1996-97 season.  H2H win percentage, average NRtg,
+      and games played cannot be computed for earlier seasons.
+    action: >
+      Set H2H_win_pct, H2H_NRtg_avg, and H2H_games_played to NaN.
+      These features must NOT be used in live predictions for seasons < 1996.
+      Model must handle NaN explicitly via native NaN routing.
+    affects_seasons: "1984-1995"
