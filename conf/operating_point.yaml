@@ -1,0 +1,6 @@
+upset_threshold: 0.46
+prob_temperature: 2.0
+pool_expected_points_cv: 45.84615384615385
+accuracy_vs_naive: 0.01538461538461533
+upset_recall: 0.3565934065934066
+upset_precision: 0.6525641025641027
