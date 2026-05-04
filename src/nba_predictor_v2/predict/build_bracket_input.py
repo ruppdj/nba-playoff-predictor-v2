@@ -23,16 +23,16 @@ logger = logging.getLogger(__name__)
 # Format: (conference, higher_seed, lower_seed, series_round)
 # Seeds are placeholders — real bracket must be populated from actual data
 _BRACKET_2026_FIRST_ROUND = [
-    # Eastern Conference
-    ("East", "BOS", "MIA", "Eastern Conference First Round"),
-    ("East", "NYK", "DET", "Eastern Conference First Round"),
-    ("East", "CLE", "ORL", "Eastern Conference First Round"),
-    ("East", "IND", "MIL", "Eastern Conference First Round"),
+    # Eastern Conference — confirmed 2026 bracket
+    ("East", "DET", "ORL", "Eastern Conference First Round"),   # 1 vs 8
+    ("East", "BOS", "PHI", "Eastern Conference First Round"),   # 2 vs 7
+    ("East", "NYK", "ATL", "Eastern Conference First Round"),   # 3 vs 6
+    ("East", "CLE", "TOR", "Eastern Conference First Round"),   # 4 vs 5
     # Western Conference
-    ("West", "OKC", "MEM", "Eastern Conference First Round"),   # uses generic round label
-    ("West", "HOU", "GSW", "Western Conference First Round"),
-    ("West", "LAL", "MIN", "Western Conference First Round"),
-    ("West", "DEN", "LAC", "Western Conference First Round"),
+    ("West", "OKC", "PHO", "Western Conference First Round"),   # 1 vs 8
+    ("West", "SAS", "POR", "Western Conference First Round"),   # 2 vs 7
+    ("West", "DEN", "MIN", "Western Conference First Round"),   # 3 vs 6
+    ("West", "LAL", "HOU", "Western Conference First Round"),   # 4 vs 5
 ]
 
 
